@@ -1,0 +1,673 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kananek Profile - Personal Website</title>
+    <!-- Fonts & Icons -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Kanit:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    
+    <style>
+        /* Global Styles */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Kanit', sans-serif;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background-color: #05070f; /* ดำสนิทแบบพรีเมียม */
+            color: #ffffff;
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* Scrollbar */
+        ::-webkit-scrollbar {
+            width: 10px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #05070f;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #ff79c6;
+            border-radius: 5px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        /* Hero Section */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            background: radial-gradient(circle at 70% 30%, rgba(255, 121, 198, 0.12) 0%, transparent 60%);
+            padding: 100px 0;
+        }
+
+        .hero-content {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            width: 100%;
+            gap: 60px;
+        }
+
+        @media (max-width: 968px) {
+            .hero-content {
+                flex-direction: column-reverse;
+                text-align: center;
+                gap: 40px;
+            }
+        }
+
+        .hero-text h1 {
+            font-size: 3.5rem;
+            font-weight: 600;
+            line-height: 1.2;
+            margin-bottom: 15px;
+        }
+
+        .hero-text h1 span {
+            color: #ff79c6;
+            text-shadow: 0 0 20px rgba(255, 121, 198, 0.3);
+        }
+
+        .hero-text .subtitle {
+            font-size: 1.5rem;
+            color: #cbd5e1;
+            margin-bottom: 25px;
+            font-weight: 300;
+        }
+
+        /* Profile Image */
+        .profile-container {
+            position: relative;
+        }
+
+        .profile-border {
+            width: 320px;
+            height: 320px;
+            border-radius: 50%;
+            padding: 6px;
+            background: linear-gradient(135deg, #ff79c6, #bd93f9);
+            box-shadow: 0 0 40px rgba(255, 121, 198, 0.25);
+        }
+
+        .profile-img-box {
+            width: 100%;
+            height: 100%;
+            border-radius: 50%;
+            overflow: hidden;
+            background: #111;
+        }
+
+        .profile-img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        /* Global Sections */
+        section {
+            padding: 100px 0;
+            border-top: 1px solid #111827;
+        }
+
+        .section-title {
+            font-size: 2.2rem;
+            margin-bottom: 60px;
+            text-align: center;
+            font-weight: 600;
+            letter-spacing: 1px;
+        }
+
+        .section-title span {
+            color: #ff79c6;
+        }
+
+        /* Grid Layouts */
+        .main-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+        }
+
+        @media (max-width: 868px) {
+            .main-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .content-card {
+            background: rgba(17, 24, 39, 0.6);
+            backdrop-filter: blur(10px);
+            padding: 40px;
+            border-radius: 24px;
+            border: 1px solid #1f2937;
+        }
+
+        .content-card h3 {
+            font-size: 1.5rem;
+            color: #ff79c6;
+            margin-bottom: 25px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        /* Timeline Education */
+        .timeline {
+            position: relative;
+            padding-left: 20px;
+        }
+
+        .timeline::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 10px;
+            bottom: 10px;
+            width: 2px;
+            background: #1f2937;
+        }
+
+        .timeline-item {
+            position: relative;
+            padding-bottom: 30px;
+            padding-left: 20px;
+        }
+
+        .timeline-item:last-child {
+            padding-bottom: 0;
+        }
+
+        .timeline-item::before {
+            content: '';
+            position: absolute;
+            left: -25px;
+            top: 6px;
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background: #ff79c6;
+            box-shadow: 0 0 10px #ff79c6;
+        }
+
+        .timeline-year {
+            font-size: 0.9rem;
+            color: #ff79c6;
+            font-weight: 500;
+            margin-bottom: 4px;
+        }
+
+        .timeline-title {
+            font-size: 1.2rem;
+            font-weight: 500;
+            color: #ffffff;
+        }
+
+        .timeline-desc {
+            font-size: 1rem;
+            color: #9ca3af;
+        }
+
+        /* Attributes Circular Charts */
+        .attributes-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 24px;
+        }
+
+        @media (max-width: 768px) {
+            .attributes-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        .attr-box {
+            background: #0d111c;
+            border: 1px solid #1f2937;
+            padding: 30px 20px;
+            border-radius: 20px;
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .circle-chart {
+            width: 130px;
+            height: 130px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 20px;
+            position: relative;
+        }
+
+        /* Conic Gradients for Attributes */
+        .c-responsibility { background: conic-gradient(#ff79c6 0% 80%, #171e2e 80% 100%); }
+        .c-social { background: conic-gradient(#ff79c6 0% 90%, #171e2e 90% 100%); }
+        .c-relations { background: conic-gradient(#ff79c6 0% 60%, #171e2e 60% 100%); }
+        .c-expressive { background: conic-gradient(#ff79c6 0% 30%, #171e2e 30% 100%); }
+
+        .circle-chart::after {
+            content: '';
+            position: absolute;
+            width: 104px;
+            height: 104px;
+            background: #0d111c;
+            border-radius: 50%;
+        }
+
+        .circle-value {
+            position: relative;
+            z-index: 2;
+            font-size: 1.5rem;
+            font-weight: 600;
+            color: #ffffff;
+        }
+
+        .circle-label {
+            font-size: 1.05rem;
+            color: #cbd5e1;
+            font-weight: 400;
+        }
+
+        /* Statistics Bars (Time Tracking) */
+        .stats-list {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .stat-item {
+            width: 100%;
+        }
+
+        .stat-info {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 8px;
+            font-size: 1.05rem;
+        }
+
+        .stat-name i {
+            margin-right: 8px;
+            color: #ff79c6;
+            width: 20px;
+        }
+
+        .stat-bar-bg {
+            width: 100%;
+            height: 16px;
+            background: #111827;
+            border-radius: 8px;
+            overflow: hidden;
+            border: 1px solid #1f2937;
+        }
+
+        .stat-bar-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #ff79c6, #bd93f9);
+            border-radius: 8px;
+            transition: width 1s ease-in-out;
+        }
+
+        /* Gaming & Sports Layout */
+        .skills-grid {
+            display: grid;
+            grid-template-columns: 1.2fr 0.8fr;
+            gap: 40px;
+        }
+
+        @media (max-width: 968px) {
+            .skills-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .game-card {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            background: linear-gradient(135deg, rgba(255, 70, 85, 0.1), rgba(17, 24, 39, 0.6));
+            border: 1px solid rgba(255, 70, 85, 0.3);
+            padding: 30px;
+            border-radius: 20px;
+            margin-bottom: 24px;
+        }
+
+        .game-info h4 {
+            font-size: 1.6rem;
+            margin-bottom: 5px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .rank-badge {
+            background: #ff4655;
+            color: #ffffff;
+            padding: 4px 12px;
+            border-radius: 6px;
+            font-size: 0.9rem;
+            font-weight: 500;
+            display: inline-block;
+            margin-top: 8px;
+        }
+
+        .sports-list {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .sport-box {
+            background: #0d111c;
+            border: 1px solid #1f2937;
+            padding: 24px;
+            border-radius: 16px;
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .sport-box i {
+            font-size: 2.2rem;
+            color: #ff79c6;
+        }
+
+        .sport-title {
+            font-size: 1.2rem;
+            font-weight: 500;
+        }
+
+        .sport-desc {
+            color: #9ca3af;
+            font-size: 0.95rem;
+        }
+
+        /* Entertainment Quick Tiles */
+        .flex-tiles {
+            display: flex;
+            gap: 20px;
+            margin-top: 25px;
+        }
+
+        .tile-item {
+            background: #111827;
+            padding: 15px 25px;
+            border-radius: 12px;
+            border: 1px solid #1f2937;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 1.1rem;
+        }
+
+        .tile-item i {
+            color: #ff79c6;
+        }
+
+        /* Footer */
+        footer {
+            background: #020307;
+            padding: 50px 0;
+            text-align: center;
+            border-top: 1px solid #111827;
+            color: #6b7280;
+        }
+
+        footer p {
+            font-size: 0.95rem;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- 1. Hero Section -->
+    <header class="hero">
+        <div class="container hero-content">
+            <div class="hero-text">
+                <h1>สวัสดีครับ ผมชื่อ <span>เบสท์</span></h1>
+                <p class="subtitle">นายกัณฑ์เอนก ก้อนทอง</p>
+                <p style="color: #9ca3af; max-width: 550px; font-size: 1.1rem; font-weight: 300;">
+                    ยินดีต้อนรับสู่เว็บไซต์แนะนำตัวอย่างเป็นทางการของผม นิสิตสาขาวิศวกรรมคอมพิวเตอร์ มหาวิทยาลัยกาฬสินธุ์ ผู้หลงใหลในเทคโนโลยี การเล่นเกม การเล่นกีฬา และสัตว์เลี้ยง
+                </p>
+                <div class="flex-tiles">
+                    <div class="tile-item"><i class="fa-solid fa-cat"></i> ทาสแมว</div>
+                    <div class="tile-item"><i class="fa-solid fa-music"></i> PURPEECH</div>
+                </div>
+            </div>
+            <div class="profile-container">
+                <div class="profile-border">
+                    <div class="profile-img-box">
+                        <img src="66547.jpg" alt="กัณฑ์เอนก ก้อนทอง" class="profile-img">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- 2. Profile & Education Timeline Section -->
+    <section id="profile">
+        <div class="container">
+            <h2 class="section-title">ข้อมูลส่วนตัว & <span>ประวัติการศึกษา</span></h2>
+            <div class="main-grid">
+                <!-- ข้อมูลเบื้องต้น -->
+                <div class="content-card">
+                    <h3><i class="fa-solid fa-address-card"></i> ข้อมูลพื้นฐาน</h3>
+                    <div style="display: flex; flex-direction: column; gap: 16px; font-size: 1.1rem;">
+                        <p><strong><span style="color:#ff79c6;">ชื่อ-นามสกุล:</span></strong> นายกัณฑ์เอนก ก้อนทอง</p>
+                        <p><strong><span style="color:#ff79c6;">ชื่อเล่น:</span></strong> เบสท์ (Best)</p>
+                        <p><strong><span style="color:#ff79c6;">วันเกิด:</span></strong> วันอาทิตย์ที่ 20 กุมภาพันธ์ พ.ศ. 2549</p>
+                    </div>
+                </div>
+
+                <!-- ประวัติการศึกษา -->
+                <div class="content-card">
+                    <h3><i class="fa-solid fa-graduation-cap"></i> ประวัติการศึกษา (Education)</h3>
+                    <div class="timeline">
+                        <div class="timeline-item">
+                            <div class="timeline-title">ระดับประถมศึกษา</div>
+                            <div class="timeline-desc">โรงเรียนอนุบาลพิบูลมังสาหาร (วิภาคย์วิทยากร)</div>
+                        </div>
+                        <div class="timeline-item">
+                            <div class="timeline-title">ระดับมัธยมศึกษา</div>
+                            <div class="timeline-desc">โรงเรียนพิบูลมังสาหาร (โปรแกรมพิเศษวิทย์-คณิต AP: Advance Program)</div>
+                        </div>
+                        <div class="timeline-item">
+                            <div class="timeline-title" style="color: #ff79c6;">ระดับอุดมศึกษา (ปัจจุบัน)</div>
+                            <div class="timeline-desc" style="color: #fff;">มหาวิทยาลัยกาฬสินธุ์</div>
+                            <div style="font-size: 0.95rem; color: #9ca3af;">คณะวิศวกรรมศาสตร์ สาขาวิศวกรรมคอมพิวเตอร์</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 3. Attributes Section (Circular Charts) -->
+    <section id="attributes">
+        <div class="container">
+            <h2 class="section-title">ลักษณะส่วนบุคคล <span>(Attributes)</span></h2>
+            <div class="attributes-grid">
+                <!-- กราฟวงกลม 1 -->
+                <div class="attr-box">
+                    <div class="circle-chart c-responsibility">
+                        <span class="circle-value">80%</span>
+                    </div>
+                    <span class="circle-label">ความรับผิดชอบ</span>
+                </div>
+                <!-- กราฟวงกลม 2 -->
+                <div class="attr-box">
+                    <div class="circle-chart c-social">
+                        <span class="circle-value">90%</span>
+                    </div>
+                    <span class="circle-label">ความเข้ากับผู้อื่นได้</span>
+                </div>
+                <!-- กราฟวงกลม 3 -->
+                <div class="attr-box">
+                    <div class="circle-chart c-relations">
+                        <span class="circle-value">60%</span>
+                    </div>
+                    <span class="circle-label">ความมนุษยสัมพันธ์</span>
+                </div>
+                <!-- กราฟวงกลม 4 -->
+                <div class="attr-box">
+                    <div class="circle-chart c-expressive">
+                        <span class="circle-value">30%</span>
+                    </div>
+                    <span class="circle-label">ความกล้าแสดงออก</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 4. Screen Time & Application Usage Statistics Section -->
+    <section id="statistics">
+        <div class="container">
+            <h2 class="section-title">สถิติการใช้งาน <span>เครื่องมือ & แอปพลิเคชัน</span></h2>
+            <div class="main-grid">
+                <!-- อุปกรณ์อิเล็กทรอนิกส์ -->
+                <div class="content-card">
+                    <h3><i class="fa-solid fa-laptop"></i> การใช้งานเครื่องมืออิเล็กทรอนิกส์</h3>
+                    <div class="stats-list">
+                        <!-- คอม -->
+                        <div class="stat-item">
+                            <div class="stat-info">
+                                <span class="stat-name"><i class="fa-solid fa-desktop"></i> คอมพิวเตอร์</span>
+                                <span>8 ชั่วโมง / วัน</span>
+                            </div>
+                            <div class="stat-bar-bg"><div class="stat-bar-fill" style="width: 80%;"></div></div>
+                        </div>
+                        <!-- โทรศัพท์ -->
+                        <div class="stat-item">
+                            <div class="stat-info">
+                                <span class="stat-name"><i class="fa-solid fa-mobile-screen-button"></i> โทรศัพท์</span>
+                                <span>6 ชั่วโมง / วัน</span>
+                            </div>
+                            <div class="stat-bar-bg"><div class="stat-bar-fill" style="width: 60%;"></div></div>
+                        </div>
+                        <!-- โน๊ตบุ๊ค -->
+                        <div class="stat-item">
+                            <div class="stat-info">
+                                <span class="stat-name"><i class="fa-solid fa-laptop"></i> โน๊ตบุ๊ค</span>
+                                <span>3 ชั่วโมง / วัน</span>
+                            </div>
+                            <div class="stat-bar-bg"><div class="stat-bar-fill" style="width: 30%;"></div></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- การใช้แอปพลิเคชัน -->
+                <div class="content-card">
+                    <h3><i class="fa-solid fa-chart-simple"></i> เวลาที่ใช้งาน Application</h3>
+                    <div class="stats-list">
+                        <!-- IG -->
+                        <div class="stat-item">
+                            <div class="stat-info">
+                                <span class="stat-name"><i class="fa-brands fa-instagram"></i> Instagram</span>
+                                <span>7 ชั่วโมง / วัน</span>
+                            </div>
+                            <div class="stat-bar-bg"><div class="stat-bar-fill" style="width: 87.5%; background: linear-gradient(90deg, #f9ce34, #ee2a7b, #6228d7);"></div></div>
+                        </div>
+                        <!-- Netflix -->
+                        <div class="stat-item">
+                            <div class="stat-info">
+                                <span class="stat-name"><i class="fa-solid fa-film"></i> Netflix</span>
+                                <span>6 ชั่วโมง / วัน</span>
+                            </div>
+                            <div class="stat-bar-bg"><div class="stat-bar-fill" style="width: 75%; background: #e50914;"></div></div>
+                        </div>
+                        <!-- Youtube -->
+                        <div class="stat-item">
+                            <div class="stat-info">
+                                <span class="stat-name"><i class="fa-brands fa-youtube"></i> Youtube</span>
+                                <span>5 ชั่วโมง / วัน</span>
+                            </div>
+                            <div class="stat-bar-bg"><div class="stat-bar-fill" style="width: 62.5%; background: #ff0000;"></div></div>
+                        </div>
+                        <!-- Facebook -->
+                        <div class="stat-item">
+                            <div class="stat-info">
+                                <span class="stat-name"><i class="fa-brands fa-facebook"></i> Facebook</span>
+                                <span>2 ชั่วโมง / วัน</span>
+                            </div>
+                            <div class="stat-bar-bg"><div class="stat-bar-fill" style="width: 25%; background: #1877f2;"></div></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 5. Gaming & Sports Specialization Section -->
+    <section id="skills">
+        <div class="container">
+            <h2 class="section-title">ความถนัดด้าน <span>เกม & กีฬา</span></h2>
+            <div class="skills-grid">
+                <!-- ฝั่งเกม -->
+                <div class="content-card" style="display: flex; flex-direction: column; justify-content: center;">
+                    <div class="game-card">
+                        <div class="game-info">
+                            <h4><i class="fa-solid fa-crosshairs" style="color:#ff4655;"></i> VALORANT</h4>
+                            <p style="color:#cbd5e1; font-size:0.95rem;">สถิติการเล่นเฉลี่ยเฉียด 9 ชั่วโมง / วัน</p>
+                            <span class="rank-badge">Peak Rank: Ascendant 2</span>
+                        </div>
+                    </div>
+                    <div class="game-card" style="background: linear-gradient(135deg, rgba(34, 211, 238, 0.1), rgba(17, 24, 39, 0.6)); border: 1px solid rgba(34, 211, 238, 0.3); margin-bottom: 0;">
+                        <div class="game-info">
+                            <h4><i class="fa-solid fa-shield-halved" style="color:#22d3ee;"></i> RoV (Arena of Valor)</h4>
+                            <p style="color:#cbd5e1; font-size:0.95rem;">สถิติการเล่นเฉลี่ย 4 ชั่วโมง / วัน</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ฝั่งกีฬา -->
+                <div class="sports-list">
+                    <div class="sport-box">
+                        <i class="fa-solid fa-basketball" style="color: #f97316;"></i>
+                        <div>
+                            <div class="sport-title">Basketball (บาสเกตบอล)</div>
+                            <div class="sport-desc">ตำแหน่งหลัก: <strong>Center (C)</strong></div>
+                        </div>
+                    </div>
+                    <div class="sport-box">
+                        <i class="fa-solid fa-volleyball" style="color: #ffffff;"></i>
+                        <div>
+                            <div class="sport-title">Volleyball (วอลเลย์บอล)</div>
+                            <div class="sport-desc">ตำแหน่งหลัก: <strong>Middle Blocker (MB)</strong></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <p>&copy; 2026 Kananek Konthong. All Rights Reserved. | Faculty of Engineering, Kalasin University</p>
+        </div>
+    </footer>
+
+</body>
+</html>
